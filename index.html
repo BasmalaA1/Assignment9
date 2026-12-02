@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="img/favicon (1).png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <title>ContactHub - Smart Contact Manager</title>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="container nav-content">
+        <div class="brand">
+          <div class="brand-icon">
+            <i class="fa-solid fa-address-book"></i>
+          </div>
+          <div class="brand-text">
+            <h1>Contact<span>Hub</span></h1>
+            <p>Smart Contact Manager</p>
+          </div>
+        </div>
+
+        <div class="nav-actions">
+          <button class="btn-add" id="addContactBtn">
+            <i class="fa-solid fa-plus"></i> Add Contact
+          </button>
+          <button class="icon-btn" title="Notifications">
+            <i class="fa-solid fa-bell"></i>
+          </button>
+          <button class="icon-btn" title="Settings">
+            <i class="fa-solid fa-gear"></i>
+          </button>
+          <div class="user-avatar">
+            <img src="img/avatar-3.png" alt="Profile" />
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container main-wrapper">
+      <!-- Stats Cards Row -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon blue">
+            <i class="fa-solid fa-users"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">TOTAL</span>
+            <h2 class="stat-value" id="totalCount">0</h2>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon orange">
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">FAVORITES</span>
+            <h2 class="stat-value" id="favoritesCount">0</h2>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon red">
+            <i class="fa-solid fa-heart-pulse"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">EMERGENCY</span>
+            <h2 class="stat-value" id="emergencyCount">0</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashboard Split Layout -->
+      <div class="dashboard-layout">
+        <!-- Left Column: All Contacts -->
+        <div class="contacts-section">
+          <div class="section-header">
+            <h2>All Contacts</h2>
+            <p>
+              Manage and organize your
+              <span id="contactsCountText">0</span> contacts
+            </p>
+          </div>
+
+          <!-- Search Input -->
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Search by name, phone, or email..."
+            />
+          </div>
+
+          <!-- Contacts Display Area -->
+          <div class="contacts-container" id="contactsList">
+            <div class="empty-state">
+              <div class="empty-icon">
+                <i class="fa-solid fa-address-book"></i>
+              </div>
+              <h3>No contacts found</h3>
+              <p>Click "Add Contact" to get started</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Sidebar Widgets -->
+        <div class="sidebar-widgets">
+          <!-- Favorites Widget -->
+          <div class="widget-card">
+            <div class="widget-header fav-header">
+              <div class="widget-icon orange">
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <div>
+                <h3>Favorites</h3>
+                <p>Quick access to starred contacts</p>
+              </div>
+            </div>
+            <div class="widget-body" id="favoritesList">
+              <p class="widget-empty">No favorites yet</p>
+            </div>
+          </div>
+
+          <!-- Emergency Widget -->
+          <div class="widget-card">
+            <div class="widget-header emg-header">
+              <div class="widget-icon red">
+                <i class="fa-solid fa-heart-pulse"></i>
+              </div>
+              <div>
+                <h3>Emergency</h3>
+                <p>Important contacts for urgent calls</p>
+              </div>
+            </div>
+            <div class="widget-body" id="emergencyList">
+              <p class="widget-empty">No emergency contacts</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Contact Modal -->
+    <div class="modal-overlay" id="contactModal">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3 id="modalTitle">Add New Contact</h3>
+          <button type="button" class="close-modal" id="closeModalBtn">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <form id="contactForm">
+          <div class="photo-picker">
+            <div class="avatar-preview" id="avatarPreview">
+              <i class="fa-solid fa-user"></i>
+            </div>
+            <button type="button" class="btn-change-photo" id="changePhotoBtn">
+              <i class="fa-solid fa-camera"></i> Change Photo
+            </button>
+            <input type="file" id="photoFileInput" accept="image/*" hidden />
+          </div>
+
+          <div class="form-group">
+            <label for="contactName">Full Name *</label>
+            <input type="text" id="contactName" placeholder="Enter full name" />
+            <div class="error-msg" id="nameError"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="contactPhone">Phone Number *</label>
+            <input
+              type="text"
+              id="contactPhone"
+              placeholder="e.g., 01012345678"
+            />
+            <div class="error-msg" id="phoneError"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="contactEmail">Email Address</label>
+            <input
+              type="email"
+              id="contactEmail"
+              placeholder="name@example.com"
+            />
+            <div class="error-msg" id="emailError"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="contactAddress">Address</label>
+            <input
+              type="text"
+              id="contactAddress"
+              placeholder="Enter address"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="contactGroup">Group</label>
+            <select id="contactGroup">
+              <option value="">Select a group</option>
+              <option value="Family">Family</option>
+              <option value="Friends">Friends</option>
+              <option value="Work">Work</option>
+              <option value="School">School</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="contactNotes">Notes</label>
+            <textarea
+              id="contactNotes"
+              rows="3"
+              placeholder="Add notes about this contact"
+            ></textarea>
+          </div>
+
+          <div class="checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="contactFavorite" />
+              <span><i class="fa-solid fa-star fav-star"></i> Favorite</span>
+            </label>
+
+            <label class="checkbox-label">
+              <input type="checkbox" id="contactEmergency" />
+              <span
+                ><i class="fa-solid fa-heart-pulse emg-heart"></i>
+                Emergency</span
+              >
+            </label>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn-cancel" id="cancelModalBtn">
+              Cancel
+            </button>
+            <button type="submit" class="btn-save" id="saveContactBtn">
+              <i class="fa-solid fa-check"></i> Save Contact
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="deleteModal">
+      <div class="modal-box delete-modal-box">
+        <div class="delete-warning-icon">
+          <i class="fa-solid fa-exclamation"></i>
+        </div>
+        <h3>Delete Contact?</h3>
+        <p class="delete-msg">
+          Are you sure you want to delete
+          <div id="deleteContactName">this contact</div>? This action
+          cannot be undone.
+        </p>
+        <div class="delete-modal-actions">
+          <button
+            type="button"
+            class="btn-confirm-delete"
+            id="confirmDeleteBtn"
+          >
+            Yes, delete it!
+          </button>
+          <button type="button" class="btn-cancel-delete" id="cancelDeleteBtn">
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Success Popup Modal Updated -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-box success-modal-box">
+            <div class="success-check-icon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 id="successTitle">Updated!</h3>
+            <p class="success-msg" id="successMessage">Contact has been updated successfully.</p>
+            <button type="button" class="btn-success-ok" id="closeSuccessBtn">OK</button>
+        </div>
+    </div>
+
+    <!-- Duplicate Phone Error Modal -->
+    <div class="modal-overlay" id="duplicateModal">
+        <div class="modal-box error-modal-box">
+            <div class="error-x-icon">
+                <i class="fa-solid fa-xmark"></i>
+            </div>
+            <h3>Duplicate Phone Number</h3>
+            <p class="error-modal-msg" id="duplicateMessage">
+                A contact with this phone number already exists.
+            </p>
+            <button type="button" class="btn-error-ok" id="closeDuplicateBtn">OK</button>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+  </body>
+</html>
